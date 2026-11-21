@@ -1,0 +1,8 @@
+{"type":"axe","runId":"a11y-2026-11-21T02-09-08-795Z","timestamp":"2026-11-21T02:09:09.714Z","variant":"native","state":"book:initial","violations":[]}
+{"type":"keyboard","runId":"a11y-2026-11-21T02-09-08-795Z","timestamp":"2026-11-21T02:09:14.191Z","variant":"native","route":"#/book","tabStops":11,"issues":[]}
+{"type":"axe","runId":"a11y-2026-11-21T02-09-08-795Z","timestamp":"2026-11-21T02:09:14.960Z","variant":"native","state":"shop:initial","violations":[]}
+{"type":"keyboard","runId":"a11y-2026-11-21T02-09-08-795Z","timestamp":"2026-11-21T02:09:22.023Z","variant":"native","route":"#/shop","tabStops":22,"issues":[]}
+{"type":"axe","runId":"a11y-2026-11-21T02-09-08-795Z","timestamp":"2026-11-21T02:09:22.892Z","variant":"mui","state":"book:initial","violations":[]}
+{"type":"keyboard","runId":"a11y-2026-11-21T02-09-08-795Z","timestamp":"2026-11-21T02:09:26.927Z","variant":"mui","route":"#/book","tabStops":12,"issues":[]}
+{"type":"axe","runId":"a11y-2026-11-21T02-09-08-795Z","timestamp":"2026-11-21T02:09:27.820Z","variant":"mui","state":"shop:initial","violations":[]}
+{"type":"keyboard","runId":"a11y-2026-11-21T02-09-08-795Z","timestamp":"2026-11-21T02:09:34.092Z","variant":"mui","route":"#/shop","tabStops":19,"issues":[]}

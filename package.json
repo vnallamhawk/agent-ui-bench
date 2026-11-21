@@ -1,0 +1,26 @@
+{
+  "name": "agent-ui-bench-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Benchmark: how well do AI browser agents complete tasks on popular UI component libraries, and does accessibility predict it?",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/fixtures",
+    "apps/native",
+    "apps/mui",
+    "packages/harness"
+  ],
+  "scripts": {
+    "build": "npm run build -w apps/native -w apps/mui",
+    "typecheck": "tsc -p packages/harness --noEmit && tsc -p apps/native --noEmit && tsc -p apps/mui --noEmit",
+    "bench": "npm run --silent bench -w packages/harness --",
+    "oracle": "npm run --silent bench -w packages/harness -- oracle",
+    "a11y": "npm run --silent bench -w packages/harness -- a11y",
+    "agent": "npm run --silent bench -w packages/harness -- run",
+    "report": "npm run --silent bench -w packages/harness -- report"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

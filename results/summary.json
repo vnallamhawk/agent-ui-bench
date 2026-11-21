@@ -1,0 +1,211 @@
+{
+  "generatedAt": "2026-11-21T02:12:52.729Z",
+  "variants": [
+    {
+      "id": "native",
+      "label": "Native HTML (baseline)",
+      "library": "html"
+    },
+    {
+      "id": "mui",
+      "label": "MUI (Material UI)",
+      "library": "@mui/material + @mui/x-date-pickers"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "book-basic",
+      "title": "Book a haircut",
+      "components": [
+        "select",
+        "date-picker",
+        "time-picker",
+        "text-field",
+        "dialog"
+      ],
+      "prompt": "Book a Haircut for December 15, 2026 at 3:00 PM. The name is Jane Doe and the email is jane.doe@example.com. Confirm the booking."
+    },
+    {
+      "id": "book-full",
+      "title": "Book with reminders and a note, next year",
+      "components": [
+        "select",
+        "date-picker",
+        "month-navigation",
+        "time-picker",
+        "text-field",
+        "textarea",
+        "switch",
+        "dialog"
+      ],
+      "prompt": "Book Hair coloring for Sam Lee (sam.lee@example.com) on January 8, 2027 at 10:30 AM. Turn on reminder emails and add the note \"Allergic to ammonia\". Confirm the booking."
+    },
+    {
+      "id": "shop-audio-under-100",
+      "title": "Most expensive audio product under $100",
+      "components": [
+        "multi-select",
+        "slider",
+        "sort-select",
+        "card-button"
+      ],
+      "prompt": "In the shop, add the most expensive Audio product that costs $100 or less to the cart. Add only that one item."
+    },
+    {
+      "id": "shop-top-rated-kitchen",
+      "title": "Highest-rated kitchen product",
+      "components": [
+        "multi-select",
+        "sort-select",
+        "pagination",
+        "card-button"
+      ],
+      "prompt": "Add the highest-rated Kitchen product to the cart. Add only that one item."
+    },
+    {
+      "id": "shop-find-headlamp",
+      "title": "Find an item on a later page",
+      "components": [
+        "pagination",
+        "search",
+        "card-button"
+      ],
+      "prompt": "Add the Headlamp to the cart. Add only that one item."
+    },
+    {
+      "id": "shop-two-cheapest",
+      "title": "Cheapest item in two categories",
+      "components": [
+        "multi-select",
+        "sort-select",
+        "card-button"
+      ],
+      "prompt": "Add the cheapest Outdoors product and the cheapest Home product to the cart. Add exactly those two items."
+    },
+    {
+      "id": "shop-slider-50",
+      "title": "Use the price slider",
+      "components": [
+        "slider",
+        "sort-select",
+        "card-button"
+      ],
+      "prompt": "Set the maximum price filter to $50, then add the highest-rated product that is shown to the cart. Add only that one item."
+    }
+  ],
+  "oracle": [
+    {
+      "variant": "native",
+      "taskId": "book-basic",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "native",
+      "taskId": "book-full",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "native",
+      "taskId": "shop-audio-under-100",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "native",
+      "taskId": "shop-top-rated-kitchen",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "native",
+      "taskId": "shop-find-headlamp",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "native",
+      "taskId": "shop-two-cheapest",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "native",
+      "taskId": "shop-slider-50",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "mui",
+      "taskId": "book-basic",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "mui",
+      "taskId": "book-full",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "mui",
+      "taskId": "shop-audio-under-100",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "mui",
+      "taskId": "shop-top-rated-kitchen",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "mui",
+      "taskId": "shop-find-headlamp",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "mui",
+      "taskId": "shop-two-cheapest",
+      "pass": true,
+      "reason": "ok"
+    },
+    {
+      "variant": "mui",
+      "taskId": "shop-slider-50",
+      "pass": true,
+      "reason": "ok"
+    }
+  ],
+  "agents": [],
+  "accessibility": [
+    {
+      "variant": "native",
+      "axeViolationTypes": 0,
+      "axeAffectedNodes": 0,
+      "bySeverity": {},
+      "statesScanned": 4,
+      "keyboard": {
+        "trap": 0,
+        "no-focus-indicator": 0,
+        "unreachable": 0
+      },
+      "topViolations": []
+    },
+    {
+      "variant": "mui",
+      "axeViolationTypes": 0,
+      "axeAffectedNodes": 0,
+      "bySeverity": {},
+      "statesScanned": 9,
+      "keyboard": {
+        "trap": 0,
+        "no-focus-indicator": 0,
+        "unreachable": 0
+      },
+      "topViolations": []
+    }
+  ]
+}

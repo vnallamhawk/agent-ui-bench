@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-ui-bench results</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1c1c1c;line-height:1.5}
+table{border-collapse:collapse;width:100%;margin:1rem 0 2rem;font-size:.92rem}
+caption{text-align:left;font-weight:600;padding:.5rem 0}
+th,td{border-bottom:1px solid #ddd;padding:.4rem .6rem;text-align:left;vertical-align:top}
+thead th{background:#f3f4f6}
+code{background:#f3f4f6;padding:0 .25rem;border-radius:3px}
+.muted{color:#555}
+</style></head><body>
+<h1>agent-ui-bench</h1>
+<p class="muted">Can AI browser agents complete everyday tasks on popular UI component libraries, and does accessibility predict it? Generated 2026-11-21T02:12:52.729Z.</p>
+<h2>Agent results</h2><p>No agent runs yet. Run <code>npm run agent -- --model provider:model-id</code>.</p>
+<h2>Accessibility</h2><section><h3>Native HTML (baseline)</h3>
+<p>0 axe rule violations across 4 UI states (0 affected elements). Keyboard walker: 0 traps, 0 unreachable controls, 0 controls without a detected focus indicator.</p>
+<p>No axe violations found.</p></section><section><h3>MUI (Material UI)</h3>
+<p>0 axe rule violations across 9 UI states (0 affected elements). Keyboard walker: 0 traps, 0 unreachable controls, 0 controls without a detected focus indicator.</p>
+<p>No axe violations found.</p></section>
+<h2>Task validity (oracle)</h2>
+<p class="muted">Each task is solved by a hand-written script on every library, proving failures come from the agent or the UI, not a broken task.</p>
+<table><thead><tr><th scope="col">Task</th><th scope="col">Native HTML (baseline)</th><th scope="col">MUI (Material UI)</th></tr></thead><tbody><tr><th scope="row">Book a haircut</th><td>✓ solvable</td><td>✓ solvable</td></tr><tr><th scope="row">Book with reminders and a note, next year</th><td>✓ solvable</td><td>✓ solvable</td></tr><tr><th scope="row">Most expensive audio product under $100</th><td>✓ solvable</td><td>✓ solvable</td></tr><tr><th scope="row">Highest-rated kitchen product</th><td>✓ solvable</td><td>✓ solvable</td></tr><tr><th scope="row">Find an item on a later page</th><td>✓ solvable</td><td>✓ solvable</td></tr><tr><th scope="row">Cheapest item in two categories</th><td>✓ solvable</td><td>✓ solvable</td></tr><tr><th scope="row">Use the price slider</th><td>✓ solvable</td><td>✓ solvable</td></tr></tbody></table>
+</body></html>
