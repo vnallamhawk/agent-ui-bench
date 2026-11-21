@@ -141,6 +141,8 @@ export async function runReferenceAgent(opts: {
     stopWhen: [stepCountIs(opts.maxSteps), hasToolCall('done')],
     prepareStep: ({ messages }) => ({ messages: keepLatestSnapshot(messages) }),
     temperature: 0,
+    // Free tiers allow only a few requests per minute; the SDK backs off and retries on 429s.
+    maxRetries: Number(process.env.AUB_MAX_RETRIES ?? 5),
   });
 
   return {

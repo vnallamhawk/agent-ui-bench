@@ -4,13 +4,19 @@
   "description": "Benchmark AI browser agents and accessibility on UI component libraries",
   "license": "MIT",
   "type": "module",
-  "bin": { "agent-ui-bench": "./bin/agent-ui-bench.mjs" },
-  "scripts": { "bench": "tsx src/cli.ts",
-    "test": "node --import tsx --test test/*.test.ts" },
+  "bin": {
+    "agent-ui-bench": "./bin/agent-ui-bench.mjs"
+  },
+  "scripts": {
+    "bench": "tsx src/cli.ts",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
   "dependencies": {
     "@agent-ui-bench/fixtures": "*",
     "@ai-sdk/anthropic": "*",
+    "@ai-sdk/google": "^4.0.124",
     "@ai-sdk/openai": "*",
+    "@ai-sdk/openai-compatible": "^3.0.94",
     "@axe-core/playwright": "^4.11.0",
     "ai": "^7.0.0",
     "commander": "^14.0.0",

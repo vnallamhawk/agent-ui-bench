@@ -135,7 +135,7 @@ program
 program
   .command('run')
   .description('Run an AI agent on the tasks')
-  .requiredOption('-m, --model <spec>', 'provider:model-id, e.g. anthropic:<model-id>, openai:<model-id>, or mock:smoke')
+  .requiredOption('-m, --model <spec>', 'provider:model-id: anthropic:, openai:, google:, groq:, openrouter: (+ model id), or mock:smoke')
   .option('-v, --variants <ids>', 'comma-separated variant ids, or "all"', 'all')
   .option('-t, --tasks <ids>', 'comma-separated task ids, or "all"', 'all')
   .option('-r, --repeats <n>', 'runs per task per variant (agents are non-deterministic; use >= 3 for real results)', '3')
@@ -169,11 +169,11 @@ program
               error = (err as Error).message.split('\n')[0];
               // Configuration problems (bad key, unknown model, no credit) are not
               // benchmark results: stop immediately instead of recording failures.
-              if (/api[- ]?key|authenticat|unauthori[sz]ed|permission|not[_ ]found_error|model.*not.*found|credit balance|billing/i.test(error ?? '')) {
+              if (/api[- ]?key|authenticat|unauthori[sz]ed|permission|not[_ ]found_error|model.*not.*found|credit balance|billing|quota|resource_exhausted|rate.?limit|too many requests/i.test(error ?? '')) {
                 await ctx.close();
                 throw new Error(
                   `Stopped: the model provider rejected the request (${error}).\n` +
-                    'Check the API key in .env (Anthropic keys start with "sk-ant-") and the --model id. No results were recorded for this attempt.',
+                    'Check the API key in .env and the --model id. On a free tier, you may have hit the daily limit: try again tomorrow or use fewer --repeats. No results were recorded for this attempt.',
                 );
               }
             }

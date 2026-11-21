@@ -25,7 +25,17 @@ npm run agent -- --model anthropic:<model-id> --repeats 3   # needs ANTHROPIC_AP
 npm run report           # writes results/summary.json and site/index.html
 ```
 
-`--model` takes `provider:model-id`, where the provider is `anthropic` or `openai`. Model ids pass straight through, so new models work without code changes. Use `--model mock:smoke` to test the pipeline offline without an API key.
+`--model` takes `provider:model-id`. Put the matching key in a `.env` file in the repo root:
+
+| Provider | `.env` key | Cost |
+|---|---|---|
+| `anthropic:` | `ANTHROPIC_API_KEY` | paid |
+| `openai:` | `OPENAI_API_KEY` | paid |
+| `google:` | `GOOGLE_GENERATIVE_AI_API_KEY` (Google AI Studio) | free tier, rate-limited |
+| `groq:` | `GROQ_API_KEY` | free tier, rate-limited |
+| `openrouter:` | `OPENROUTER_API_KEY` | free for `:free` models |
+
+Model ids pass straight through, so new models work without code changes; copy exact ids from each provider's console. Free tiers are slow (few requests per minute) and have daily caps, so start with `--repeats 1`. Use `--model mock:smoke` to test the pipeline offline without any key.
 
 Useful options: `--variants native,mui`, `--tasks book-basic,shop-find-headlamp`, `--trace` (saves a Playwright trace per run), `--headed`.
 
