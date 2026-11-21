@@ -167,6 +167,15 @@ program
               outcome = await runReferenceAgent({ page, model, task: task.prompt, maxSteps: task.maxSteps });
             } catch (err) {
               error = (err as Error).message.split('\n')[0];
+              // Configuration problems (bad key, unknown model, no credit) are not
+              // benchmark results: stop immediately instead of recording failures.
+              if (/api[- ]?key|authenticat|unauthori[sz]ed|permission|not[_ ]found_error|model.*not.*found|credit balance|billing/i.test(error ?? '')) {
+                await ctx.close();
+                throw new Error(
+                  `Stopped: the model provider rejected the request (${error}).\n` +
+                    'Check the API key in .env (Anthropic keys start with "sk-ant-") and the --model id. No results were recorded for this attempt.',
+                );
+              }
             }
             const verdict = task.check(await readState(page));
             const base = `${v.id}-${task.id}-${r}`;
