@@ -72,6 +72,10 @@ export async function runReferenceAgent(opts: {
   model: LanguageModel;
   task: string;
   maxSteps: number;
+  /** Called after each action, for live progress output. */
+  onAction?: (line: string) => void;
+  /** Give up on the whole task after this long (default 5 minutes). */
+  timeoutMs?: number;
 }): Promise<AgentOutcome> {
   const { page } = opts;
   const actions: AgentOutcome['actions'] = [];
@@ -88,6 +92,7 @@ export async function runReferenceAgent(opts: {
     }
     const out = `${note}${SNAPSHOT_MARKER}${await snapshot(page)}`;
     actions.push({ tool: name, input, result: note });
+    opts.onAction?.(`step ${actions.length}: ${name} ${JSON.stringify(input)} -> ${note}`);
     return out;
   };
 
@@ -128,6 +133,7 @@ export async function runReferenceAgent(opts: {
         claimed = success;
         summary = s;
         actions.push({ tool: 'done', input: { success, summary: s }, result: 'ok' });
+        opts.onAction?.(`step ${actions.length}: done (success=${success}) ${s}`);
         return 'Task ended.';
       },
     }),
@@ -143,6 +149,7 @@ export async function runReferenceAgent(opts: {
     temperature: 0,
     // Free tiers allow only a few requests per minute; the SDK backs off and retries on 429s.
     maxRetries: Number(process.env.AUB_MAX_RETRIES ?? 5),
+    abortSignal: AbortSignal.timeout(opts.timeoutMs ?? Number(process.env.AUB_TASK_TIMEOUT_MS ?? 300_000)),
   });
 
   return {

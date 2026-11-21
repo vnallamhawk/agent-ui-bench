@@ -164,7 +164,14 @@ program
             let outcome: Awaited<ReturnType<typeof runReferenceAgent>> | undefined;
             try {
               await openApp(page, server.urlFor(v), task.route);
-              outcome = await runReferenceAgent({ page, model, task: task.prompt, maxSteps: task.maxSteps });
+              console.log(`…    ${v.id.padEnd(8)} ${task.id.padEnd(24)} #${r}  running`);
+              outcome = await runReferenceAgent({
+                page,
+                model,
+                task: task.prompt,
+                maxSteps: task.maxSteps,
+                onAction: (line) => console.log(`        ${line}`),
+              });
             } catch (err) {
               error = (err as Error).message.split('\n')[0];
               // Configuration problems (bad key, unknown model, no credit) are not
