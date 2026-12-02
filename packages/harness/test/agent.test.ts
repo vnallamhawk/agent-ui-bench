@@ -44,3 +44,12 @@ test('agent sends only the latest page snapshot to the model', async () => {
   const last = JSON.stringify(model.doGenerateCalls.at(-1)!.prompt);
   assert.ok(last.includes('older snapshot omitted'));
 });
+
+test('key names from models are normalized to Playwright names', async () => {
+  const { normalizeKey } = await import('../src/agent/reference.ts');
+  assert.equal(normalizeKey('CTRL+A'), 'Control+a');
+  assert.equal(normalizeKey('cmd+shift+Z'), 'Meta+Shift+z');
+  assert.equal(normalizeKey('esc'), 'Escape');
+  assert.equal(normalizeKey('ArrowDown'), 'ArrowDown');
+  assert.equal(normalizeKey('Enter'), 'Enter');
+});

@@ -13,6 +13,9 @@ import { selectVariants } from './variants.ts';
 import { buildReport } from './report.ts';
 import { REPO_ROOT } from './variants.ts';
 
+// Reasoning models ignore temperature; the SDK warns on every call. Silence it.
+(globalThis as { AI_SDK_LOG_WARNINGS?: boolean }).AI_SDK_LOG_WARNINGS = false;
+
 // Load API keys from <repo>/.env if present (KEY=value lines). Real env vars win.
 const envFile = path.join(REPO_ROOT, '.env');
 if (fs.existsSync(envFile)) {
@@ -201,6 +204,7 @@ program
               reason: error ?? verdict.reason,
               claimedSuccess: outcome?.claimedSuccess ?? null,
               steps: outcome?.steps ?? 0,
+              actions: outcome?.actionCount ?? 0,
               durationMs: Date.now() - started,
               inputTokens: outcome?.inputTokens ?? 0,
               outputTokens: outcome?.outputTokens ?? 0,
@@ -208,7 +212,7 @@ program
             };
             out.write(rec);
             console.log(
-              `${rec.pass ? 'PASS' : 'FAIL'}  ${v.id.padEnd(8)} ${task.id.padEnd(24)} #${r}  steps=${rec.steps}  claimed=${rec.claimedSuccess}  ${rec.pass ? '' : rec.reason}`,
+              `${rec.pass ? 'PASS' : 'FAIL'}  ${v.id.padEnd(8)} ${task.id.padEnd(24)} #${r}  actions=${rec.actions}  steps=${rec.steps}  tokens=${rec.inputTokens + rec.outputTokens}  claimed=${rec.claimedSuccess}  ${rec.pass ? '' : rec.reason}`,
             );
             await ctx.close();
           }

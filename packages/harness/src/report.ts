@@ -27,6 +27,7 @@ interface AgentRow {
   /** Runs where the agent said it succeeded but the app state says it failed. */
   falseSuccess: number;
   avgSteps: number;
+  avgActions: number;
   tokens: number;
   byTask: Record<string, { runs: number; passes: number }>;
 }
@@ -86,6 +87,7 @@ export function buildReport(): { summaryFile: string; htmlFile: string } {
       ciHigh: ci.high,
       falseSuccess: rs.filter((r) => r.claimedSuccess === true && !r.pass).length,
       avgSteps: rs.reduce((s, r) => s + r.steps, 0) / rs.length,
+      avgActions: rs.reduce((s, r) => s + (r.actions ?? 0), 0) / rs.length,
       tokens: rs.reduce((s, r) => s + r.inputTokens + r.outputTokens, 0),
       byTask,
     };
@@ -161,11 +163,11 @@ function renderHtml(s: ReturnType<typeof JSON.parse>): string {
 
   const agentTable = s.agents.length
     ? `<table><caption>Task success by agent and component library (95% Wilson interval)</caption>
-<thead><tr><th scope="col">Model</th><th scope="col">Library</th><th scope="col">Success</th><th scope="col">95% CI</th><th scope="col">Runs</th><th scope="col">False "done"</th><th scope="col">Avg steps</th><th scope="col">Tokens</th></tr></thead>
+<thead><tr><th scope="col">Model</th><th scope="col">Library</th><th scope="col">Success</th><th scope="col">95% CI</th><th scope="col">Runs</th><th scope="col">False "done"</th><th scope="col">Avg actions</th><th scope="col">Avg model calls</th><th scope="col">Tokens</th></tr></thead>
 <tbody>${s.agents
         .map(
           (r: AgentRow) =>
-            `<tr><td>${esc(r.model)}</td><td>${esc(variantLabel(r.variant))}</td><td><strong>${pct(r.rate)}</strong></td><td>${pct(r.ciLow)}–${pct(r.ciHigh)}</td><td>${r.runs}</td><td>${r.falseSuccess}</td><td>${r.avgSteps.toFixed(1)}</td><td>${r.tokens.toLocaleString('en-US')}</td></tr>`,
+            `<tr><td>${esc(r.model)}</td><td>${esc(variantLabel(r.variant))}</td><td><strong>${pct(r.rate)}</strong></td><td>${pct(r.ciLow)}–${pct(r.ciHigh)}</td><td>${r.runs}</td><td>${r.falseSuccess}</td><td>${r.avgActions.toFixed(1)}</td><td>${r.avgSteps.toFixed(1)}</td><td>${r.tokens.toLocaleString('en-US')}</td></tr>`,
         )
         .join('')}</tbody></table>
 <table><caption>Success by task</caption><thead><tr><th scope="col">Model / library</th>${s.tasks

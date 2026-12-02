@@ -18,6 +18,8 @@ export interface TaskResult {
   /** What the agent said when it stopped (null if it never called done). */
   claimedSuccess: boolean | null;
   steps: number;
+  /** Browser actions performed (absent in results from before v0.1.1). */
+  actions?: number;
   durationMs: number;
   inputTokens: number;
   outputTokens: number;

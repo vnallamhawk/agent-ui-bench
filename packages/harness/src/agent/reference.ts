@@ -58,10 +58,39 @@ export async function snapshot(page: Page): Promise<string> {
   return snap.length > MAX_SNAPSHOT_CHARS ? `${snap.slice(0, MAX_SNAPSHOT_CHARS)}\n… (snapshot truncated)` : snap;
 }
 
+const KEY_ALIASES: Record<string, string> = {
+  ctrl: 'Control', control: 'Control', cmd: 'Meta', command: 'Meta', meta: 'Meta', win: 'Meta',
+  alt: 'Alt', option: 'Alt', opt: 'Alt', shift: 'Shift', enter: 'Enter', return: 'Enter',
+  esc: 'Escape', escape: 'Escape', tab: 'Tab', space: 'Space', backspace: 'Backspace', delete: 'Delete',
+  del: 'Delete', up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight',
+  arrowup: 'ArrowUp', arrowdown: 'ArrowDown', arrowleft: 'ArrowLeft', arrowright: 'ArrowRight',
+  home: 'Home', end: 'End', pageup: 'PageUp', pagedown: 'PageDown',
+};
+
+/**
+ * Models write keys many ways ("CTRL+A", "ctrl+a", "Cmd+A", "esc"). Normalize to
+ * Playwright's names so the harness never rejects a reasonable key press: a
+ * rejected key would be the harness's failure, not the UI's.
+ */
+export function normalizeKey(key: string): string {
+  return key
+    .split('+')
+    .map((part) => {
+      const p = part.trim();
+      const alias = KEY_ALIASES[p.toLowerCase()];
+      if (alias) return alias;
+      return p.length === 1 ? p.toLowerCase() : p;
+    })
+    .join('+');
+}
+
 export interface AgentOutcome {
   claimedSuccess: boolean | null;
   summary: string;
+  /** Model calls (one call can request several actions). */
   steps: number;
+  /** Browser actions performed (click, type, select, key), excluding done. */
+  actionCount: number;
   inputTokens: number;
   outputTokens: number;
   actions: { tool: string; input: unknown; result: string }[];
@@ -123,7 +152,9 @@ export async function runReferenceAgent(opts: {
       inputSchema: z.object({ key: z.string(), ref: z.string().optional() }),
       execute: ({ key, ref }) =>
         act('press_key', { key, ref }, () =>
-          ref ? page.getByRef(ref).press(key, { timeout: ACTION_TIMEOUT }) : page.keyboard.press(key),
+          ref
+            ? page.getByRef(ref).press(normalizeKey(key), { timeout: ACTION_TIMEOUT })
+            : page.keyboard.press(normalizeKey(key)),
         ),
     }),
     done: tool({
@@ -156,6 +187,7 @@ export async function runReferenceAgent(opts: {
     claimedSuccess: claimed,
     summary,
     steps: result.steps.length,
+    actionCount: actions.filter((a) => a.tool !== 'done').length,
     inputTokens: result.totalUsage.inputTokens ?? 0,
     outputTokens: result.totalUsage.outputTokens ?? 0,
     actions,
